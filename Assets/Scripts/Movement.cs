@@ -17,6 +17,11 @@ public class Movement : MonoBehaviour
     public float coyoteTime = 0.2f;
     public float jumpBufferTime = 0.2f;
     
+    [Header("Ground Check")]
+    public Transform groundCheck;
+    public float groundCheckRadius = 0.2f;
+    public LayerMask groundLayer;
+    
     private float coyoteTimeCounter;
     private float jumpBufferCounter;
     private bool isJumping;
@@ -45,6 +50,7 @@ public class Movement : MonoBehaviour
     public void OnMove(InputAction.CallbackContext context)
     {
         moveInput = context.ReadValue<Vector2>();
+        Debug.Log($"Move input: {moveInput}");
     }
 
     public void OnJump(InputAction.CallbackContext context)
@@ -68,12 +74,23 @@ public class Movement : MonoBehaviour
 
     private void FixedUpdate()
     {
-        rb.linearVelocity = new Vector2(moveInput.x * moveSpeed, rb.linearVelocity.y);
+        // Smooth acceleration to target speed to prevent sticking against walls
+        float targetSpeed = moveInput.x * moveSpeed;
+        float speedDiff = targetSpeed - rb.linearVelocity.x;
+        float accelRate = 10f; // Adjust this value to control acceleration speed
+        rb.AddForce(Vector2.right * speedDiff * accelRate, ForceMode2D.Force);
+        Debug.Log($"targetSpeed: {targetSpeed}, current velocity.x: {rb.linearVelocity.x}, speedDiff: {speedDiff}");
+        
+        // Check if grounded using overlap check
+        Vector3 checkPos = groundCheck != null ? groundCheck.position : transform.position + Vector3.down * 0.5f;
+        Collider2D hitCollider = Physics2D.OverlapCircle(checkPos, groundCheckRadius, groundLayer);
+        isGrounded = hitCollider != null;
         
         // Handle jump mechanics
         if (isGrounded)
         {
             coyoteTimeCounter = coyoteTime;
+            isJumping = false;
         }
         else
         {
@@ -107,23 +124,6 @@ public class Movement : MonoBehaviour
         if (Mathf.Abs(moveInput.x) > 0.01f)
         {
             transform.localScale = new Vector3(Mathf.Sign(moveInput.x), 1, 1);
-        }
-    }
-
-    private void OnCollisionEnter2D(Collision2D collision)
-    {
-        if (collision.gameObject.layer == LayerMask.NameToLayer("Ground"))
-        {
-            isGrounded = true;
-            isJumping = false;
-        }
-    }
-
-    private void OnCollisionExit2D(Collision2D collision)
-    {
-        if (collision.gameObject.layer == LayerMask.NameToLayer("Ground"))
-        {
-            isGrounded = false;
         }
     }
 }
