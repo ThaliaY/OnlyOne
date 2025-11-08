@@ -10,7 +10,7 @@ public class Instructions : MonoBehaviour
     }
 
     // Update is called once per frame
-    private void toMain()
+    public void toMain()
     {
         SceneManager.LoadScene("Main Menu");
     }
