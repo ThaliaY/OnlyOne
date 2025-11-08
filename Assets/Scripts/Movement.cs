@@ -20,12 +20,26 @@ public class Movement : MonoBehaviour
     private float coyoteTimeCounter;
     private float jumpBufferCounter;
     private bool isJumping;
+    private BoxCollider2D colliderx;
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
         rb.constraints = RigidbodyConstraints2D.FreezeRotation;
         animator = GetComponent<Animator>();
+        colliderx = GetComponent<BoxCollider2D>();
+    }
+    
+    public void SetStandingCollider()
+    {
+        colliderx.offset.Set(colliderx.offset.x, 0.0422775f);
+        colliderx.size.Set(colliderx.size.x, 0.6571311f);
+    }
+    
+    public void SetCrouchingCollider()
+    {
+        colliderx.offset.Set(colliderx.offset.x, -2.980232e-08f);
+        colliderx.size.Set(colliderx.size.x, 0.7416862f);
     }
 
     public void OnMove(InputAction.CallbackContext context)
