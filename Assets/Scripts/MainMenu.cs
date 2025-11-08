@@ -17,22 +17,20 @@ public class MainMenu : MonoBehaviour
     public GameObject menuScreen;
     public float fadeDuration = 0.5f;
 
-    [Header("Scene")]
-    public string gameplaySceneName = "HexGridTest";
-
     private void Start()
     {
         logoScreen.SetActive(false);
         menuScreen.SetActive(false);
         playButton.onClick.AddListener(PlayGame);
         quitButton.onClick.AddListener(QuitGame);
+        instructionsButton.onClick.AddListener(toInfo);
 
         logo.alpha = 0f;
         StartCoroutine(FadeIn(logo, logoScreen));
-        StartCoroutine(wait(2f));
+        StartCoroutine(flashlogo(2f));
         
     }
-    private IEnumerator wait(float sec)
+    private IEnumerator flashlogo(float sec)
     {
         yield return new WaitForSeconds(sec);
         yield return FadeOut(logo, logoScreen);
@@ -41,7 +39,7 @@ public class MainMenu : MonoBehaviour
 
     private void PlayGame()
     {
-        StartCoroutine(LoadSceneWithFade());
+        SceneManager.LoadScene("Level");
     }
 
     private void QuitGame()
@@ -73,9 +71,8 @@ public class MainMenu : MonoBehaviour
         }
     }
 
-    private IEnumerator LoadSceneWithFade()
+    private void toInfo()
     {
-        yield return FadeOut(menu, menuScreen);
-        SceneManager.LoadScene("Level");
+        SceneManager.LoadScene("Instructions");
     }
 }
