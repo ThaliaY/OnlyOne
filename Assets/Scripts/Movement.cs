@@ -29,6 +29,18 @@ public class Movement : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         rb.constraints = RigidbodyConstraints2D.FreezeRotation;
         animator = GetComponent<Animator>();
+        Globals.OnReset += HandleReset;
+    }
+
+    private void OnDestroy()
+    {
+        Globals.OnReset -= HandleReset;
+    }
+    private void HandleReset()
+    {
+        // The replay system will handle repositioning and input
+        // Just report completion for this script's reset task
+        Globals.ResetTaskCompleted();
     }
 
     public void OnMove(InputAction.CallbackContext context)
