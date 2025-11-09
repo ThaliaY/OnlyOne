@@ -1,4 +1,5 @@
 using Unity.Collections;
+using Unity.Mathematics;
 using UnityEngine;
 
 public class CameraController : MonoBehaviour
@@ -7,8 +8,23 @@ public class CameraController : MonoBehaviour
     public GameObject player;
     private bool boundsPast = false;
 
+    private void Start()
+    {
+        Globals.OnReset += HandleReset;
+    }
+    private void OnDestroy()
+    {
+        Globals.OnReset -= HandleReset;
+    }
+    private void HandleReset()
+    {
+        transform.position = new Vector3(-44.4f, -1886, 0);
+        boundsPast = false;
+        Globals.ResetTaskCompleted();
+    }
     private void FixedUpdate()
     {
+        rounds = Globals.loopsCompleted;
         if (player != null && player.transform.position.x > -45 && !boundsPast)
         {
             boundsPast = true;
