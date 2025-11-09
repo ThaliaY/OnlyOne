@@ -1374,6 +1374,55 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1245218533
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1245218535}
+  - component: {fileID: 1245218534}
+  m_Layer: 0
+  m_Name: Global Volume
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1245218534
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1245218533}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 172515602e62fb746b5d573b38a5fe58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_IsGlobal: 1
+  priority: 0
+  blendDistance: 0
+  weight: 1
+  sharedProfile: {fileID: 11400000, guid: 8d78277f19bf481439e9a3159f3fc228, type: 2}
+--- !u!4 &1245218535
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1245218533}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 654.94775, y: 421.9601, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1388089115
 GameObject:
   m_ObjectHideFlags: 0
@@ -21497,8 +21546,20 @@ PrefabInstance:
       value: 9.118702
       objectReference: {fileID: 0}
     - target: {fileID: 5243837811546180164, guid: 00fdda5ff8c342e47afe24a8c79fb8fe, type: 3}
+      propertyPath: m_Color.b
+      value: 0.16986232
+      objectReference: {fileID: 0}
+    - target: {fileID: 5243837811546180164, guid: 00fdda5ff8c342e47afe24a8c79fb8fe, type: 3}
+      propertyPath: m_Color.g
+      value: 0.0037379938
+      objectReference: {fileID: 0}
+    - target: {fileID: 5243837811546180164, guid: 00fdda5ff8c342e47afe24a8c79fb8fe, type: 3}
+      propertyPath: m_Color.r
+      value: 0.7924528
+      objectReference: {fileID: 0}
+    - target: {fileID: 5243837811546180164, guid: 00fdda5ff8c342e47afe24a8c79fb8fe, type: 3}
       propertyPath: m_Intensity
-      value: 5
+      value: 1.7
       objectReference: {fileID: 0}
     - target: {fileID: 6888993694589256070, guid: 00fdda5ff8c342e47afe24a8c79fb8fe, type: 3}
       propertyPath: m_LocalPosition.x
@@ -21595,7 +21656,7 @@ MonoBehaviour:
     m_Bits: 1
   m_VolumeTrigger: {fileID: 0}
   m_VolumeFrameworkUpdateModeOption: 2
-  m_RenderPostProcessing: 0
+  m_RenderPostProcessing: 1
   m_Antialiasing: 0
   m_AntialiasingQuality: 2
   m_StopNaN: 0
@@ -21878,3 +21939,4 @@ SceneRoots:
   - {fileID: 476074915}
   - {fileID: 1675701314}
   - {fileID: 1066097806}
+  - {fileID: 1245218535}
