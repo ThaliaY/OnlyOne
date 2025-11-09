@@ -44,6 +44,7 @@ public class MainMenu : MonoBehaviour
 
     private void QuitGame()
     {
+        PlayerPrefs.SetInt("HighScore", 0);
         Application.Quit();
     }
 
