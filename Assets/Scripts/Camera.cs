@@ -31,7 +31,7 @@ public class CameraController : MonoBehaviour
         }
         if (boundsPast)
         {
-            transform.position += new Vector3(rounds, 0, 0) * Time.fixedDeltaTime;
+            transform.position += new Vector3(2*rounds, 0, 0) * Time.fixedDeltaTime;
         }
     }
 }

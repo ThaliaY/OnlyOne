@@ -3,7 +3,6 @@ using UnityEngine.InputSystem;
 using Unity.Cinemachine;
 using System.Collections;
 using System.Collections.Generic;
-using UnityEngine.SceneManagement;
 
 /// <summary>
 /// Plays back recorded player states in reverse
@@ -49,11 +48,10 @@ public class PlayerReplayPlayer : MonoBehaviour
 
     private void OnResetTriggered()
     {
-        SceneManager.LoadScene("Win");
-        /*if (!isPlayingBack)
+        if (!isPlayingBack)
         {
             StartCoroutine(PlaybackRoutine());
-        }*/
+        }
     }
 
     private IEnumerator PlaybackRoutine()
