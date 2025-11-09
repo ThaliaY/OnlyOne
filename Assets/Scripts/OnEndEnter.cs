@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class OnEndEnter : MonoBehaviour
 {
@@ -16,7 +17,8 @@ public class OnEndEnter : MonoBehaviour
     {
         Globals.loopsCompleted++;
         // 4 tasks: Movement, ColorChange, KillBox, and PlayerReplayPlayer
-        Globals.TriggerReset(4);
-        Debug.Log("Loops Completed: " + Globals.loopsCompleted);
+        SceneManager.LoadScene("Win");
+        //Globals.TriggerReset(4);
+        
     } 
 }
