@@ -152,6 +152,7 @@ GameObject:
   - component: {fileID: 761663918723513909}
   - component: {fileID: 4597595989931963505}
   - component: {fileID: 2614480932032332368}
+  - component: {fileID: 2334863628423986088}
   m_Layer: 0
   m_Name: Main Guy
   m_TagString: Untagged
@@ -456,6 +457,18 @@ CapsuleCollider2D:
   m_Offset: {x: 0, y: 0.001477778}
   m_Size: {x: 0.517246, y: 0.7202015}
   m_Direction: 0
+--- !u!114 &2334863628423986088
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4639047186768359806}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9dd1a5ccfc1c364469581641bbfcf257, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &7144630662169017588
 GameObject:
   m_ObjectHideFlags: 0
